@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Fuds Technician Dashboard — Prototype
 
-## Getting Started
+A frontend prototype built for a Technician Dashboard assignment, designed for **Fuds International**, a Mumbai-based CCTV, networking, access control, and AV installation company. This is a take-home prototype submitted as part of an internship application — not an official Fuds International product.
 
-First, run the development server:
+Field technicians juggle multiple service jobs a day, often on a phone, often mid-commute. This dashboard is built around one question: *what does a technician need to see and do, in what order, to get through their day?*
+
+## What it does
+
+- **Today view** — a technician's day at a glance: jobs left, distance to cover, and the single next job to act on, pinned front and center.
+- **Job lifecycle management** — every job moves through a real state machine: `Assigned → Travelling → Reached → Working → Completed`, with one tap to advance each stage.
+- **Full job & customer context** — address, contact, service type, real pricing, and request notes on every job.
+- **Job completion capture** — photo upload, technician notes, and an on-screen customer signature pad.
+- **Digital service certificate** — on completion, a printable/downloadable certificate is generated automatically. Jobs tied to Fuds' CCTV backup & Form 65B certification service surface that compliance context explicitly.
+- **Search & filtering** across the full job list, by customer, job code, or area.
+- **Profile & settings** — technician identity, certifications, weekly performance, and notification preferences.
+
+## Why it looks the way it does
+
+Fuds installs enterprise security and AV hardware (CP Plus, HID, Honeywell, Aruba) — this isn't a consumer smart-home brand, so the UI leans toward a calm, professional register: charcoal and warm paper tones, a restrained amber accent used only where it earns attention, and a status stepper as the one recurring visual device, because job progression is the one place a step-by-step indicator is actually justified.
+
+## Tech stack
+
+- **Next.js 15** (App Router) + **TypeScript**
+- **Tailwind CSS v4** — design tokens defined in `globals.css`
+- **Framer Motion** — entrance and stagger animations
+- **Lucide** for icons
+- No backend — all data is realistic mock data in `src/lib/mock-data.ts`, and job state updates live in React state for the session
+
+## Running it locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000` — it redirects to `/dashboard`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+src/
+  app/            → routes: /dashboard, /jobs, /jobs/[id], /profile, /settings
+  components/
+    layout/        → sidebar, mobile nav, app shell
+    dashboard/      → today hero, next job card, weekly performance panel
+    jobs/           → job cards, status stepper, completion flow, certificate
+    ui/             → button, card, badge, switch primitives
+  lib/            → types, mock data, shared status/icon mappings
+```
 
-## Learn More
+## Known limitations (by design, for a frontend prototype)
 
-To learn more about Next.js, take a look at the following resources:
+- No backend or persistence — refreshing resets any in-session status changes
+- No authentication or multi-user support
+- Notifications and customer messaging are simulated, not real
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Possible next steps
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Persist job state via a real backend and auth
+- Push notifications for new/urgent job assignments
+- Offline support for low-connectivity job sites
+- Route optimization across a technician's job queue
