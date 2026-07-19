@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+:root {
+  /* Surfaces */
+  --paper: #fafaf8;       /* app background — warm, not stark white */
+  --linen: #f1efe9;       /* card / recessed surface fill */
+  --linen-deep: #e7e3da;  /* borders, dividers on linen */
+  --charcoal: #1c1d1f;    /* primary text, dark surfaces (nav, hero) */
+  --charcoal-soft: #2c2d30;
+  --slate: #6b7280;       /* secondary text */
+  --slate-soft: #9a9da3;  /* placeholder text */
+  --mist: #ffffff;        /* raised card fill on paper */
+
+  /* Accent */
+  --amber: #c8853a;       /* primary accent — muted, hardware-glow amber */
+  --amber-soft: #f2e2c8;  /* amber tint for subtle fills */
+  --amber-deep: #9c6425;
+
+  /* Signal (desaturated, not system defaults) */
+  --signal-green: #4a7a5c;
+  --signal-green-soft: #e2ebe4;
+  --signal-red: #b44b3e;
+  --signal-red-soft: #f4e3e0;
+  --signal-blue: #4a6a8a;
+  --signal-blue-soft: #e2e9ef;
+
+  /* Type */
+  --font-display: Charter, "Iowan Old Style", "Georgia", "Times New Roman", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Menlo", "Consolas", monospace;
+
+  /* Radius */
+  --radius-card: 20px;
+  --radius-control: 12px;
+
+  /* Shadow — soft, layered, like an elevated hardware panel */
+  --shadow-card: 0 1px 2px rgba(28, 29, 31, 0.04), 0 8px 24px -8px rgba(28, 29, 31, 0.10);
+  --shadow-raised: 0 2px 4px rgba(28, 29, 31, 0.06), 0 16px 32px -12px rgba(28, 29, 31, 0.16);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-linen: var(--linen);
+  --color-linen-deep: var(--linen-deep);
+  --color-charcoal: var(--charcoal);
+  --color-charcoal-soft: var(--charcoal-soft);
+  --color-slate: var(--slate);
+  --color-slate-soft: var(--slate-soft);
+  --color-mist: var(--mist);
+
+  --color-amber: var(--amber);
+  --color-amber-soft: var(--amber-soft);
+  --color-amber-deep: var(--amber-deep);
+
+  --color-signal-green: var(--signal-green);
+  --color-signal-green-soft: var(--signal-green-soft);
+  --color-signal-red: var(--signal-red);
+  --color-signal-red-soft: var(--signal-red-soft);
+  --color-signal-blue: var(--signal-blue);
+  --color-signal-blue-soft: var(--signal-blue-soft);
+
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+
+  --radius-card: var(--radius-card);
+  --radius-control: var(--radius-control);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--paper);
+  color: var(--charcoal);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Visible keyboard focus everywhere, styled to match the accent */
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #certificate-print-area,
+  #certificate-print-area * {
+    visibility: visible;
+  }
+  #certificate-print-area {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
